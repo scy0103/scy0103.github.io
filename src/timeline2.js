@@ -56,6 +56,7 @@ export function renderTimeline2() {
           <div class="t2-body">
             <h4>${t('Data center cooling, technical sales lead (in parallel)', '데이터센터 냉각 기술영업 팀장 (병행)')}</h4>
             <ul class="t2-pts">${DATACENTER.points.slice(0, 3).map((x) => t(x[0], x[1], 'li')).join('')}</ul>
+            <a class="t2-more" href="#dc" data-en="Distributor deals, trade show and talk →" data-ko="총판 계약, 전시회, 발표 성과 보기 →">Distributor deals, trade show and talk →</a>
           </div>
           ${DATACENTER.photos ? `<div class="t2-photos">${DATACENTER.photos.map(thumb).join('')}</div>` : '<div></div>'}
         </li>` : '';

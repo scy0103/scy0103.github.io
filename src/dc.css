@@ -1,0 +1,126 @@
+/* data center business development (#dc). Reuses .mega, .mt-kpis / .mt-kpi and .lab-note from the other sections. */
+.dcs{position:relative;z-index:2;display:grid;gap:12px;padding:14vh var(--pad) 8vh;scroll-margin-top:72px;
+  background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+html.fx .dcs{background:rgba(10,20,36,.86)}
+.dcs .mega{font-size:clamp(34px,4.6vw,80px)}
+.dcs-k{font-size:15px;font-weight:600;color:var(--soft)}
+.dcs-lead{max-width:70ch;font-size:clamp(17px,1.3vw,20px);line-height:1.6;color:var(--ink);margin:14px 0 30px}
+.dcs-kpis{margin-bottom:0}
+
+.dcs-tag{justify-self:start;font-size:13px;font-weight:700;color:var(--on-signal);background:var(--signal);border-radius:6px;padding:2px 9px}
+.dcs-sub{font-size:15px;color:var(--soft)}
+.dcs-pts{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;font-size:16px;line-height:1.5}
+.dcs-pts li::marker{color:var(--signal)}
+
+.dcs-deals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dcs-card,.dcs-ev{background:var(--card);border-radius:var(--r-card);padding:26px}
+html.fx .dcs-card,html.fx .dcs-ev,html.fx .dcs .mt-kpi{background:rgba(22,38,61,.95);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 0 0 1px rgba(127,166,214,.16)}
+.dcs-card{display:grid;gap:6px;align-content:start}
+.dcs-card h3,.dcs-ev h3{font-size:clamp(26px,2.2vw,36px);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:6px}
+
+.dcs-evs{display:grid;gap:12px}
+.dcs-ev{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:28px;align-items:start}
+.dcs-ev-txt{display:grid;gap:6px;align-content:start}
+.dcs-press{justify-self:start;margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;background:var(--card-2);border-radius:12px;padding:12px 16px;text-decoration:none;transition:background .2s}
+.dcs-press:hover{background:#27416a}
+.dcs-press span{grid-column:1;font-size:13px;color:var(--soft)}
+.dcs-press b{grid-column:1;font-size:15px;font-weight:600;line-height:1.4}
+.dcs-press i{grid-column:2;grid-row:1 / span 2;font-style:normal;color:var(--signal);font-weight:700}
+
+.dcs-phs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dcs-ph{display:grid;gap:6px;align-content:start;margin:0}
+.dcs-ph .ph-btn{display:block;width:100%;aspect-ratio:4/3;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--card-2);cursor:zoom-in}
+.dcs-ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
+.dcs-ph.tall img{object-position:50% 30%}
+.dcs-ph .ph-btn:hover img{transform:scale(1.05)}
+.dcs-ph figcaption{font-size:13px;line-height:1.35;color:var(--soft)}
+
+.dcs-mkt{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.dcs-mkt > div{display:grid;gap:6px;align-content:start}
+.dcs-ch{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dcs-ch a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:baseline;background:var(--card-2);border-radius:12px;padding:14px 16px;text-decoration:none;transition:background .2s}
+.dcs-ch a:hover{background:#27416a}
+.dcs-ch b{font-size:16px;font-weight:700}
+.dcs-ch span{font-size:14px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dcs-ch i{font-style:normal;color:var(--signal);font-weight:700}
+
+/* link from the career card to this section */
+.t2-more{justify-self:start;font-size:14px;font-weight:700;color:var(--signal);text-decoration:none;margin-top:2px}
+.t2-more:hover{text-decoration:underline}
+
+@media (max-width:1180px){
+  .dcs-ev{grid-template-columns:1fr}
+}
+@media (max-width:380px){
+  .dcs-phs{grid-template-columns:1fr}
+  .dcs-ch a{grid-template-columns:minmax(0,1fr) auto}
+  .dcs-ch span{grid-column:1;grid-row:2}
+  .dcs-ch i{grid-row:1 / span 2;align-self:center}
+}
+@media (max-width:760px){
+  .dcs{padding:10vh var(--pad) 6vh}
+  .dcs-deals,.dcs-mkt{grid-template-columns:1fr}
+  .dcs-card,.dcs-ev{padding:20px}
+  .dcs-pts{font-size:15px}
+}
+
+/* seven menu items: keep the desktop header on one line down to 1181px (English is the widest) */
+@media (min-width:1181px) and (max-width:1340px){.nav{gap:2px}.nav a{padding:8px 8px;font-size:15px}}
+
+/* edge data center design case with the 3D model viewer (edge.js) */
+.dcs-edge{gap:18px}
+.edge-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end}
+.edge-txt{display:grid;gap:6px;align-content:start}
+.edge-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.edge-stat{background:var(--card-2);border-radius:12px;padding:12px 14px;display:grid;gap:2px}
+.edge-stat b{font-family:var(--display);font-size:clamp(26px,2.2vw,34px);font-weight:700;line-height:1;white-space:nowrap}
+.edge-stat small{font-size:.5em;font-weight:600;color:var(--soft);margin-left:4px}
+.edge-stat span{font-size:13px;color:var(--soft);line-height:1.3}
+.edge-view{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:stretch}
+.edge-stage{position:relative;min-height:560px;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 35%,#1a2f4d 0%,#0c1727 100%);box-shadow:inset 0 0 0 1px rgba(127,166,214,.16)}
+#edge-gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .4s}
+#edge-gl:active{cursor:grabbing}
+.dcs-edge.ready #edge-gl{opacity:1}
+.edge-info{position:absolute;left:12px;top:12px;max-width:calc(100% - 76px);display:grid;gap:3px;background:rgba(15,27,45,.9);border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.4;pointer-events:none}
+.edge-info b{font-size:15px;color:var(--signal)}
+.edge-info span{color:var(--ink)}
+.edge-info i,.edge-line i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.edge-tip{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(15,27,45,.94);box-shadow:inset 0 0 0 1px var(--signal)}
+.edge-zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}
+.edge-zoom button{width:40px;height:40px;border:0;border-radius:10px;background:rgba(29,49,80,.92);color:var(--ink);font-size:20px;font-weight:700;line-height:1;cursor:pointer}
+.edge-zoom button:hover{background:#27416a}
+.edge-hint{position:absolute;left:14px;right:14px;bottom:10px;font-size:13px;color:var(--soft);pointer-events:none}
+.edge-hint.coarse{display:none}
+@media (hover:none){.edge-hint.fine{display:none}.edge-hint.coarse{display:block}}
+.edge-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--soft)}
+.edge-legend[hidden]{display:none}
+.edge-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.edge-load,.edge-nogl{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:var(--soft);pointer-events:none}
+.edge-nogl,.dcs-edge.ready .edge-load,.dcs-edge.no-gl .edge-load,.dcs-edge.no-gl .edge-info,.dcs-edge.no-gl .edge-zoom,.dcs-edge.no-gl .edge-hint{display:none}
+.dcs-edge.no-gl .edge-nogl{display:grid}
+.edge-side{display:grid;gap:8px;align-content:start}
+.edge-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.edge-lbl{font-size:13px;font-weight:700;color:var(--soft);margin-top:6px}
+.edge-row .edge-lbl{margin-top:0}
+.edge-clear{border:0;background:none;color:var(--signal);font-size:13px;font-weight:700;cursor:pointer;padding:4px 0}
+.edge-lines{display:grid;gap:5px}
+.edge-line{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:0 8px;border:0;border-radius:10px;background:var(--card-2);color:var(--ink);font:inherit;font-size:14px;padding:8px 11px;text-align:left;cursor:pointer;transition:background .2s}
+.edge-line i{margin-right:0}
+.edge-line b{font-weight:700;white-space:nowrap}
+.edge-line span{color:var(--soft);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.edge-line em{font-style:normal;font-size:13px;color:var(--soft);white-space:nowrap}
+.edge-line:hover{background:#27416a}
+.edge-line[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.edge-line[aria-pressed="true"] span,.edge-line[aria-pressed="true"] em{color:#40536e}
+@media (max-width:1180px){
+  .edge-view{grid-template-columns:1fr}
+  .edge-lines{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .edge-top{grid-template-columns:1fr;gap:16px}
+  .edge-stage{min-height:420px}
+  .edge-hint{font-size:12px}
+}
+@media (max-width:480px){
+  .edge-lines{grid-template-columns:1fr}
+}

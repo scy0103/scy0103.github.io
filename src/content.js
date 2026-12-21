@@ -623,6 +623,10 @@ export const ABOUT_PHOTOS = [
   { f: 'p19', c: ['Meeting Santa, USA', '미국, 산타와 첫 만남'], s: ['Not everyone was a fan', '딸이 산타를 무서워했던 날'], y: '', cc: 'us' },
   { f: 'p07', c: ['Grand Canyon West, USA', '미국 그랜드캐니언 웨스트'], s: ['Weekend trip during the Arizona LGAZ CESS project', 'Arizona LGAZ CESS 프로젝트 기간 중 주말 여행'], y: '2025 –', cc: 'us' },
   { f: 'p06', c: ['Hungary', '헝가리'], s: ['Business trip for the CATL Debrecen project meetings', 'CATL 데브레첸 프로젝트 업무 미팅 출장'], y: '2026', cc: 'hu' },
+  { f: 'p25', c: ['Budapest, Hungary', '헝가리 부다페스트'], s: ['Evening walk on the business trip', '출장 중 저녁 산책'], y: '2026', cc: 'hu' },
+  { f: 'p23', c: ['Red rock country, USA', '미국, 붉은 바위 산'], s: ['', ''], y: '2026', cc: 'us' },
+  { f: 'p24', c: ['Grand Canyon West, USA', '미국 그랜드캐니언 웨스트'], s: ['At the canyon rim', '협곡 끝 전망 포인트에서'], y: '2026', cc: 'us' },
+  { f: 'p26', c: ['China', '중국'], s: ['Business visit', '업무 방문'], y: '', cc: 'cn' },
 ];
 export const ABOUT_TAGS = [
   ['Studied in Vancouver, Canada', '캐나다 밴쿠버 유학'], ['8 countries worked in', '8개국 근무'],

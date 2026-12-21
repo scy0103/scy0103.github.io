@@ -11,6 +11,7 @@ import { initAbout3d } from './about3d.js';
 import { initLab } from './lab.js';
 import { initCompare } from './compare.js';
 import { initTour } from './tour.js';
+import { initEdge } from './edge.js';
 import './fx.css';
 import './wow.css';
 
@@ -29,5 +30,6 @@ initCarousel();
 initAbout3d();
 const lab = A ? initLab(A) : null;   // 4D build, clash before/after, P&ID to 3D on one canvas
 initCompare();
+initEdge();                           // edge data center model viewer in the data center section (loads on approach)
 initTour(lab);
 if (fx) initFx(A);
