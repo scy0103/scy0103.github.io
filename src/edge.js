@@ -61,11 +61,15 @@ function start(root, canvas) {
   /* ---------- camera rig: orbit around a target, eased toward a goal ---------- */
   const rig = { t: new THREE.Vector3(), r: 60, th: 0.9, ph: 0.5 }, goal = { t: new THREE.Vector3(), r: 60, th: 0.9, ph: 0.5 };
   const home = { t: new THREE.Vector3(), rad: 20 };
-  const fitDist = (rad) => { const v = camera.fov * Math.PI / 360, h = Math.atan(Math.tan(v) * camera.aspect); return rad / Math.sin(Math.min(v, h)) * 1.02; };
+  const angles = () => { const v = camera.fov * Math.PI / 360; return [v, Math.atan(Math.tan(v) * camera.aspect)]; };
+  const fitDist = (rad) => { const [v, h] = angles(); return rad / Math.sin(Math.min(v, h)) * 1.02; };
+  const homeDist = () => { const [v, h] = angles(); return Math.max(home.rad * 0.7 / Math.sin(v), home.rad * (small ? 0.8 : 0.95) / Math.tan(h)); };
   const frame = (center, rad) => { goal.t.copy(center); goal.r = fitDist(Math.max(rad, 1.6)); };
+  const goHome = () => { goal.t.copy(home.t); goal.r = homeDist(); };
   const resize = () => {
     const r = canvas.getBoundingClientRect(); if (!r.width) return;
     renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); ver++;
+    if (ready && sel.line === null && sel.el === null) goHome();
   };
   new ResizeObserver(resize).observe(canvas); resize();
   let visible = false;
@@ -86,6 +90,7 @@ function start(root, canvas) {
     master = new Uint32Array(ni);
     const v = new THREE.Vector3(), nm = new THREE.Matrix3(), all = new THREE.Box3();
     let vo = 0, io = 0;
+    const kept = meta.lines.filter((l) => l.n > 1), lineOf = meta.lines.map((l) => (l.n > 1 ? kept.indexOf(l) : undefined));
     meshes.forEach((o) => {
       const g = o.geometry, p = g.attributes.position, n = g.attributes.normal, m = meta.els[+o.name.slice(1)];
       nm.getNormalMatrix(o.matrixWorld);
@@ -96,11 +101,11 @@ function start(root, canvas) {
       }
       const cnt = g.index ? g.index.count : p.count;
       for (let i = 0; i < cnt; i++) master[io + i] = vo + (g.index ? g.index.getX(i) : i);
-      els.push({ ...m, i0: io, n: cnt, v0: vo, vn: p.count, box, line: m.n });
+      els.push({ ...m, i0: io, n: cnt, v0: vo, vn: p.count, box, line: lineOf[m.n] });
       if (!GHOST_CATS.has(m.c)) all.union(box);
       vo += p.count; io += cnt;
     });
-    lines = meta.lines.map((l, i) => {
+    lines = kept.map((l, i) => {
       const box = new THREE.Box3(); els.forEach((e) => { if (e.line === i) box.union(e.box); });
       const sizes = Object.keys(l.sizes).map(Number).sort((a, b) => b - a);
       return { ...l, i, box, sizes, color: LINE_COLORS[i % LINE_COLORS.length] };
@@ -121,12 +126,12 @@ function start(root, canvas) {
     scene.add(solid, ghost);
 
     const sph = all.getBoundingSphere(new THREE.Sphere());
-    home.t.copy(sph.center); home.rad = sph.radius * (small ? 0.78 : 0.7);
-    frame(home.t, home.rad); rig.t.copy(goal.t); rig.r = goal.r;
+    home.t.copy(sph.center); home.rad = sph.radius;
+    goHome(); rig.t.copy(goal.t); rig.r = goal.r;
     ready = true; root.classList.add('ready');
     buildUi(); apply();
     window.__edge.ready = true;
-  }).catch(() => { root.classList.add('no-gl'); });
+  }).catch(() => { root.classList.add('no-gl', 'fail'); });
 
   /* ---------- what is drawn solid, ghosted or hidden, and in which colour ---------- */
   const hiddenCat = (c) => CATS.some((k) => off.has(k.id) && k.c.includes(c));
@@ -156,7 +161,7 @@ function start(root, canvas) {
   }
 
   /* ---------- text ---------- */
-  const m = (x) => (x >= 10 ? Math.round(x) : x.toFixed(1)) + ' m';
+  const m = (x) => (x >= 10 ? Math.round(x) : x.toFixed(1)) + '\u00a0m';
   const lineName = (i) => T([`Line ${i + 1}`, `라인 ${i + 1}`]);
   const sizeText = (l) => l.sizes.slice(0, 3).map((a) => a + 'A').join(', ');
   function drawInfo() {
@@ -168,7 +173,7 @@ function start(root, canvas) {
       if (e.l) bits.push(T(['length ', '길이 ']) + m(e.l));
       h += `<b>${bits.join(' · ')}</b>`;
     }
-    if (l) h += `<span><i style="background:${l.color}"></i>${lineName(l.i)}: ${sizeText(l)} · ${T(['total ', '총 '])}${m(l.len)} · ${T([`${l.n} parts`, `부재 ${l.n}개`])}</span>`;
+    if (l) h += `<span><i style="background:${l.color}"></i>${lineName(l.i)}: ${sizeText(l)} · ${T(['total ', '총 '])}${m(l.len)} · ${T([`${l.n} part${l.n === 1 ? '' : 's'}`, `부재 ${l.n}개`])}</span>`;
     if (!h) h = `<span>${T(['Select a pipe to see its size, its length and the line it belongs to.', '배관을 누르면 관경과 길이, 연결된 라인을 볼 수 있습니다.'])}</span>`;
     info.innerHTML = h;
     clearBtn.hidden = sel.el === null && sel.line === null;
@@ -207,7 +212,7 @@ function start(root, canvas) {
     const e = els[id]; sel.el = id; sel.line = e.c === 'pipe' ? e.line : null;
     const s = sphOf(e.box); frame(s.center, Math.max(s.radius * 2.4, 3)); apply();
   };
-  function clear() { sel.line = sel.el = null; frame(home.t, home.rad); apply(); }
+  function clear() { sel.line = sel.el = null; goHome(); apply(); }
   lineBox.addEventListener('click', (e) => { const b = e.target.closest('[data-line]'); if (b) pickLine(+b.dataset.line); });
   catBox.addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; if (off.has(b.dataset.cat)) off.delete(b.dataset.cat); else off.add(b.dataset.cat); apply(); });
   modeBox.addEventListener('click', (e) => { const b = e.target.closest('[data-mode]'); if (b) { mode = b.dataset.mode; apply(); } });
@@ -238,7 +243,7 @@ function start(root, canvas) {
 
   /* ---------- pointer: drag to orbit, right-drag to pan, pinch or Ctrl+wheel to zoom, click to select ---------- */
   const pts = new Map(); let drag = null, pinch = 0;
-  const zoom = (k) => { goal.r = Math.min(fitDist(home.rad) * 1.8, Math.max(2.5, goal.r * k)); };
+  const zoom = (k) => { goal.r = Math.min(homeDist() * 1.8, Math.max(2.5, goal.r * k)); };
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   canvas.addEventListener('pointerdown', (e) => {
     pts.set(e.pointerId, [e.clientX, e.clientY]); canvas.setPointerCapture(e.pointerId);
@@ -288,6 +293,7 @@ function start(root, canvas) {
   /* ---------- draw when the view changed, and one frame in thirty otherwise so the canvas never stays stale ---------- */
   const loop = () => {
     requestAnimationFrame(loop);
+    if (!visible && ready && ++idle % 30 === 0) { const r = canvas.getBoundingClientRect(); visible = r.width > 0 && r.bottom > -120 && r.top < innerHeight + 120; }
     if (!visible || !ready) return;
     const k = reduced ? 1 : 0.16;
     const moving = rig.t.distanceToSquared(goal.t) > 1e-6 || Math.abs(rig.r - goal.r) > 1e-3 || Math.abs(rig.th - goal.th) > 1e-4 || Math.abs(rig.ph - goal.ph) > 1e-4;

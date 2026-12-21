@@ -81,23 +81,27 @@ html.fx .dcs-card,html.fx .dcs-ev,html.fx .dcs .mt-kpi{background:rgba(22,38,61,
 #edge-gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .4s}
 #edge-gl:active{cursor:grabbing}
 .dcs-edge.ready #edge-gl{opacity:1}
-.edge-info{position:absolute;left:12px;top:12px;max-width:calc(100% - 76px);display:grid;gap:3px;background:rgba(15,27,45,.9);border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.4;pointer-events:none}
+.edge-info{position:absolute;left:12px;top:12px;max-width:calc(100% - 80px);display:grid;gap:3px;background:rgba(15,27,45,.9);border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.4;pointer-events:none}
 .edge-info b{font-size:15px;color:var(--signal)}
 .edge-info span{color:var(--ink)}
 .edge-info i,.edge-line i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
 .edge-tip{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(15,27,45,.94);box-shadow:inset 0 0 0 1px var(--signal)}
 .edge-zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}
-.edge-zoom button{width:40px;height:40px;border:0;border-radius:10px;background:rgba(29,49,80,.92);color:var(--ink);font-size:20px;font-weight:700;line-height:1;cursor:pointer}
+.edge-zoom button{width:44px;height:44px;border:0;border-radius:10px;background:rgba(29,49,80,.92);color:var(--ink);font-size:20px;font-weight:700;line-height:1;cursor:pointer}
 .edge-zoom button:hover{background:#27416a}
-.edge-hint{position:absolute;left:14px;right:14px;bottom:10px;font-size:13px;color:var(--soft);pointer-events:none}
+.edge-hint{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);font-size:13px;color:#c3d0e2;background:rgba(15,27,45,.82);border-radius:8px;padding:4px 9px;pointer-events:none}
 .edge-hint.coarse{display:none}
 @media (hover:none){.edge-hint.fine{display:none}.edge-hint.coarse{display:block}}
 .edge-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--soft)}
-.edge-legend[hidden]{display:none}
+.edge-legend[hidden]{display:flex;visibility:hidden}
 .edge-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
-.edge-load,.edge-nogl{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:var(--soft);pointer-events:none}
-.edge-nogl,.dcs-edge.ready .edge-load,.dcs-edge.no-gl .edge-load,.dcs-edge.no-gl .edge-info,.dcs-edge.no-gl .edge-zoom,.dcs-edge.no-gl .edge-hint{display:none}
-.dcs-edge.no-gl .edge-nogl{display:grid}
+.edge-load,.edge-nogl,.edge-fail{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:var(--soft);pointer-events:none}
+.edge-nogl,.edge-fail,.dcs-edge.ready .edge-load,.dcs-edge.no-gl .edge-load,.dcs-edge.no-gl .edge-info,.dcs-edge.no-gl .edge-zoom,.dcs-edge.no-gl .edge-hint,.dcs-edge.no-gl .edge-side,.dcs-edge.fail .edge-nogl{display:none}
+.dcs-edge.no-gl .edge-nogl,.dcs-edge.fail .edge-fail{display:grid}
+.dcs-edge.no-gl.fail .edge-nogl{display:none}
+.dcs-edge.no-gl .edge-view{grid-template-columns:1fr}
+.dcs-edge.no-gl .edge-stage{min-height:200px}
+@media (hover:none){.edge-line,.dcs-edge .lab-chip{min-height:44px}}
 .edge-side{display:grid;gap:8px;align-content:start}
 .edge-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .edge-lbl{font-size:13px;font-weight:700;color:var(--soft);margin-top:6px}

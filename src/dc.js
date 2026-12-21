@@ -49,10 +49,10 @@ const EDGE = {
     ['Consulted on construction scope with a combined estimate covering pipework, ducts and fire protection.', '배관, 덕트, 소방 공종 견적을 취합해 시공 범위와 통합 견적을 컨설팅'],
   ],
   stats: [
-    { v: '588', u: ['m', 'm'], k: ['Pipe run in the model', '모델 내 배관 연장'] },
+    { v: '587', u: ['m', 'm'], k: ['Pipe run in the model', '모델 내 배관 연장'] },
     { v: '20–150', u: ['A', 'A'], k: ['Pipe sizes', '배관 관경'] },
     { v: '760', u: ['', '개'], k: ['Pipes and fittings', '배관, 피팅 부재'] },
-    { v: '9', u: ['', '개'], k: ['Connected lines', '연결 라인'] },
+    { v: '6', u: ['', '개'], k: ['Connected lines', '연결 라인'] },
   ],
 };
 
@@ -129,6 +129,7 @@ function renderEdge() {
           ${t('Swipe sideways to rotate · pinch or the buttons to zoom · tap a pipe', '좌우로 밀기: 회전 · 두 손가락 또는 버튼: 확대 · 배관 터치: 정보', 'p', 'edge-hint coarse')}
           ${t('Loading the model…', '모델을 불러오는 중…', 'p', 'edge-load')}
           ${t('This browser cannot show the 3D model.', '이 브라우저에서는 3D 모델을 표시할 수 없습니다.', 'p', 'edge-nogl')}
+          ${t('The model could not be loaded. Please reload the page.', '모델을 불러오지 못했습니다. 페이지를 새로 고쳐 주십시오.', 'p', 'edge-fail')}
         </div>
         <div class="edge-side">
           <div class="edge-row">${t('Pipe lines', '배관 라인', 'p', 'edge-lbl')}<button type="button" class="edge-clear" id="edge-clear" hidden data-en="Show all" data-ko="전체 보기">전체 보기</button></div>
