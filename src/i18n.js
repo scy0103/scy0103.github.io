@@ -5,7 +5,7 @@ export let lang = 'ko';
 export function setLang(l) {
   lang = l;
   document.documentElement.lang = l;
-  document.title = l === 'ko' ? '송찬영 Jacob Song | 플랜트 배관 설계, 해외 현장 PM' : 'Jacob Song | EPC Project Manager, Plant Piping Design & Hook-up';
+  document.title = l === 'ko' ? '송찬영 Jacob Song | 플랜트 EPC PM, 데이터센터 냉각 기술영업' : 'Jacob Song | Plant EPC Project Manager, Data Center Cooling Sales';
   document.querySelectorAll('[data-en]').forEach((el) => { el.textContent = el.getAttribute('data-' + l); });
   // accessible names and image descriptions follow the language too
   document.querySelectorAll('[data-aria-en]').forEach((el) => { el.setAttribute(el.tagName === 'IMG' ? 'alt' : 'aria-label', el.getAttribute('data-aria-' + l)); });

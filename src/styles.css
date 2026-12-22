@@ -72,7 +72,7 @@ button{font:inherit;color:inherit}
 .dash,.summary,.skills,.work,.career,.creds,.contact,.foot{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
 
 /* ---------- dashboard ---------- */
-.dash{position:relative;z-index:2;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:84px var(--pad) 12px;height:max(100svh,700px)}
+.dash{position:relative;z-index:2;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:84px var(--pad) 12px;height:max(100svh,900px)}
 @media (max-width:1180px){.dash{height:auto}}
 .card{position:relative;background:var(--card);border-radius:var(--r-card);overflow:hidden;padding:20px;display:flex;flex-direction:column;min-width:0}
 .ct{font-family:var(--text);font-size:14px;font-weight:600;color:var(--soft);letter-spacing:0}
@@ -110,26 +110,13 @@ button{font:inherit;color:inherit}
 .mx{display:grid;grid-template-columns:1.1fr 1fr;gap:10px 28px;margin-top:14px}
 .mx h3{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:8px}
 .mx ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.mx-tools li{display:flex;justify-content:space-between;gap:12px;font-size:16px;padding:6px 10px;border-radius:8px;background:var(--card-2)}
-.mx-tools em{font-style:normal;font-size:13px;color:var(--soft)}
+.mx-tools li{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:4px 10px;border-radius:8px;background:var(--card-2)}
+.mx-tools em{font-style:normal;font-size:13px;color:var(--soft);white-space:nowrap}
 .mx-tools li:nth-child(-n+3) em{color:var(--signal)}
 /* capability hexagon */
-.rd{display:flex;flex-direction:column;min-width:0}
-.radar{width:100%;max-width:560px;height:auto;align-self:center;overflow:visible;margin-top:-6px}
-.rd-ring{fill:none;stroke:var(--mute);stroke-width:1}
-.rd-ring:last-of-type{stroke:#3d5a82}
-.rd-spoke{stroke:var(--mute);stroke-width:1}
-.rd-poly{fill:rgba(255,122,26,.22);stroke:var(--signal);stroke-width:2.5;stroke-linejoin:round;transform-origin:180px 150px;transform:scale(0);transition:transform 1.1s var(--ease) .25s}
-.card.in .rd-poly,html:not(.js) .rd-poly{transform:scale(1)}
-.rd-dot{fill:var(--signal);stroke:var(--card);stroke-width:2}
-.rd-ax{cursor:default;outline:none}
-.rd-ax text{font-size:19px;fill:var(--soft);transition:fill .2s}
-.rd-ax .rd-v{font-family:var(--display);font-weight:600;font-size:24px;fill:var(--ink)}
-.rd-ax:hover text,.rd-ax:focus text,.rd-ax.on text{fill:var(--ink)}
-.rd-ax:hover .rd-v,.rd-ax:focus .rd-v,.rd-ax.on .rd-v{fill:var(--signal)}
-.rd-ax:focus-visible text{text-decoration:underline}
-.rd-ev{font-size:14px;line-height:1.45;color:var(--soft);min-height:2.9em;margin-top:2px}
-.rd-ev.on{color:var(--ink)}
+.mx-proof li{display:grid;gap:0;padding:4px 10px;border-radius:8px;background:var(--card-2)}
+.mx-proof span{font-size:12.5px;line-height:1.3;color:var(--soft)}
+.mx-proof b{font-size:14.5px;font-weight:600;line-height:1.3}
 .mx-dom li{font-family:var(--display);font-weight:500;font-size:clamp(18px,1.45vw,23px);line-height:1.2;text-transform:uppercase;letter-spacing:.005em}
 .mx-dom li:nth-child(odd){color:var(--ink)}
 .mx-dom li:nth-child(even){color:var(--soft)}
@@ -155,6 +142,10 @@ button{font:inherit;color:inherit}
 .in-legend li.on,.in-legend li:focus-visible{background:var(--card-2)}
 .in-legend i{flex:none;width:12px;height:12px;border-radius:3px}
 .in-k{flex:1;min-width:0;line-height:1.25}
+html[lang=en] .in-legend li{gap:6px;padding:3px 4px;font-size:13px}
+html[lang=en] .in-wrap{gap:10px}
+@media (min-width:1181px) and (max-width:1420px){html[lang=en] .in-wrap{grid-template-columns:78px minmax(0,1fr)}html[lang=en] .in-legend em{min-width:28px}html[lang=en] .mx-tools li{font-size:14px;gap:6px;padding:4px 8px;white-space:nowrap}html[lang=en] .mx-tools em{font-size:12px}}
+@media (min-width:1181px) and (max-width:1260px),(max-width:360px){html[lang=en] .in-wrap{grid-template-columns:58px minmax(0,1fr);gap:6px}html[lang=en] .in-legend li{font-size:12px;gap:5px}html[lang=en] .in-legend em{font-size:12px;min-width:26px}}
 .in-n{display:flex;align-items:baseline;gap:6px;flex:none}
 .in-legend b{font-family:var(--display);font-weight:600;font-size:20px}
 .in-legend em{font-style:normal;font-size:13px;color:var(--soft);min-width:32px;text-align:right}
@@ -325,6 +316,7 @@ html[lang="ko"] .panel h2{font-family:var(--text);font-weight:800;line-height:1.
 .dock{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:4;background:var(--panel);border-radius:12px;font-size:13px;opacity:0;pointer-events:none}
 body.in-story .dock{pointer-events:auto}
 .legend{right:var(--pad);width:16rem}
+body.panel-right .legend{right:auto;left:var(--pad);bottom:calc(env(safe-area-inset-bottom,0px) + 68px)}
 .legend h3{padding:10px 12px 4px;font-size:13px;font-weight:600;color:var(--soft)}
 .legend ul{list-style:none;margin:0;padding:6px 12px 10px;display:grid;gap:4px}
 .legend li{display:grid;grid-template-columns:22px 1fr;align-items:center;gap:8px}
@@ -657,10 +649,7 @@ html.fx .about{background:transparent}
 .nav a{white-space:nowrap}
 @media (min-width:1181px) and (max-width:1260px){.nav a{padding:8px 10px;font-size:16px}.bar-r{gap:5px}}
 /* ---------- polish pass ---------- */
-/* radar: one label per language (the line breaks differ) */
-html[lang="ko"] .rd-en,html:not([lang="ko"]) .rd-ko{display:none}
 /* the chart is drawn smallest in the narrow desktop card and on 320px phones: a step up in type there */
-@media (min-width:1181px) and (max-width:1400px),(max-width:360px){.rd-ax text{font-size:21px}.rd-ax .rd-v{font-size:26px}}
 /* hints that name an input: mouse wording where there is hover, touch wording where there is not */
 .hint-touch{display:none}
 @media (hover:none){.hint-mouse{display:none}.hint-touch{display:inline}}
@@ -669,3 +658,15 @@ html[lang="ko"] .rd-en,html:not([lang="ko"]) .rd-ko{display:none}
 /* headings break into even lines; body copy avoids a lone last word */
 h1,h2,h3{text-wrap:balance}
 p,li,figcaption{text-wrap:pretty}
+
+/* about: folded by default, four photos and a button */
+.ab-more{margin-bottom:24px}
+#ab-less{margin:24px 0 0}
+#ab-less[hidden]{display:none}
+.ab-grid.ab-few .ab-ph:nth-child(n){grid-column:span 3;grid-row:auto}
+.ab-grid.ab-few .ab-ph:nth-child(n+5){display:none}
+@media (max-width:760px){
+  .ab-grid.ab-few .ab-ph:nth-child(n){grid-column:span 1}
+  .logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lg{height:76px;padding:12px 16px}
+}

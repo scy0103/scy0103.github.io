@@ -10,7 +10,7 @@ import { renderDc } from './src/dc.js';
 const BLOCKS = {
   matrix: C.renderMatrix, domains: C.renderDomains, services: C.renderServices, skillrows: C.renderSkillRows,
   timeline: renderTimeline2, dc: renderDc, summary: renderSummary, industry: renderIndustry, carousel: C.renderCarousel, education: C.renderEducation, certs: C.renderCerts,
-  sites: C.renderSites, radar: C.renderRadar, about: C.renderAbout, metrics: C.renderMetrics, compare: C.renderCompare,
+  sites: C.renderSites, proof: C.renderProof, about: C.renderAbout, metrics: C.renderMetrics, compare: C.renderCompare,
   clients: () => C.renderClients(new Set(existsSync('public/logos') ? readdirSync('public/logos') : [])),
 };
 const careerContent = () => ({

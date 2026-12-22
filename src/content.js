@@ -9,15 +9,15 @@ export const t = (en, ko, tag = 'span', cls = '') =>
 export const EXPERIENCE = [
   {
     co: ['AIKOREA', '에이아이코리아'], period: '2021.09 – Present',
-    role: ['Project Manager, Infrastructure Division / Team Lead', 'PM(프로젝트매니저) · 인프라사업부 / 팀장'],
-    where: ['United States', '미국'],
+    role: ['Data Center Technical Sales Lead (since 2026.02) · Project Manager, Team Lead, Infrastructure Division (2021.09 – 2026.01)', '데이터센터 기술영업 팀장(2026.02부터) · 인프라사업부 PM, 팀장(2021.09 – 2026.01)'],
+    where: ['United States, Korea', '미국, 한국'],
     projects: [
       {
-        cc: 'us', st: 'az', name: ['Arizona LGAZ CESS', 'Arizona LGAZ CESS'], photos: [37], period: '2025.02 – Present', size: ['USD 16M (KRW 22 bn)', '220억 원'],
+        cc: 'us', st: 'az', name: ['Arizona LGAZ CESS', 'Arizona LGAZ CESS'], photos: [37], period: '2025.02 – 2026.01', size: ['USD 16M (KRW 22 bn)', '220억 원'],
         role: ['Site PM', '현장 PM'],
         points: [
           ['Coordinated the master schedule and led 3D piping clash review on site.', '마스터 스케줄 조율 및 3D 배관 간섭 검토 주도'],
-          ['Chairs the hook-up clash meetings between three contractors. Phase 2 under construction.', 'Hook-up 3사 간섭 미팅 주관. 2기 공사 진행 중'],
+          ['Chaired the hook-up clash meetings between three contractors; on the project through January 2026, during Phase 2 construction.', 'Hook-up 3사 간섭 미팅 주관, 2기 공사 중 2026년 1월까지 담당'],
         ],
       },
       {
@@ -152,6 +152,7 @@ export const DATACENTER = {
   photos: [55],
   period: '2026.02 – Present',
   points: [
+    ['Led the Korean distributor agreements with Envicool (Dec 2025) and Supermicro (2026).', 'Envicool(2025.12), Supermicro(2026) 국내 총판 계약 체결 주도'],
     ['Leads technical sales and proposals for data center cooling: CRAH, in-row, CDU, manifold, QD.', '데이터센터 냉각 솔루션(CRAH, In-row, CDU, Manifold, QD) 기술영업 및 제안 총괄'],
     ['50 MW-class data center tender in the Seoul area: RFP analysis, technical and price proposal, tender queries, technical presentation.', '수도권 50MW급 데이터센터 입찰 대응: RFP 분석, 기술 및 가격 제안, Tender Query, 기술 PT'],
     ['On-site audits of cooling and ESS vendors in Shenzhen; moved sourcing from a single vendor to a multi-vendor model.', '중국 심천 냉각 및 ESS 벤더 현지 실사, 단일 벤더에서 멀티벤더 소싱 체계로 전환 주도'],
@@ -162,7 +163,7 @@ export const DATACENTER = {
 };
 
 export const COUNTRIES = [
-  { c: ['United States', '미국'], s: ['Ohio, Michigan, Indiana, Arizona', '오하이오, 미시간, 인디애나, 애리조나'], y: '2021 – ' },
+  { c: ['United States', '미국'], s: ['Ohio, Michigan, Indiana, Arizona', '오하이오, 미시간, 인디애나, 애리조나'], y: '2021 – 26' },
   { c: ['Hungary', '헝가리'], s: ['Göd', '괴드'], y: '2020' },
   { c: ['Poland', '폴란드'], s: ['Wrocław, Dąbrowa Górnicza', '브로츠와프, 돔브로바'], y: '2020 – 21' },
   { c: ['China', '중국'], s: ["Xi'an", '시안'], y: '2019' },
@@ -285,7 +286,7 @@ export const GALLERY = [
 /* ---------- dashboard / redesign data ---------- */
 // Project sites for the globe. Coordinates are city-level (public locations), not facility surveys.
 export const SITES = [
-  { n: ['Arizona LGAZ CESS', 'Arizona LGAZ CESS'], p: ['Arizona, USA', '미국 애리조나'], y: '2025 – ', cc: 'us', lat: 33.25, lon: -111.63, now: true, img: 37 },
+  { n: ['Arizona LGAZ CESS', 'Arizona LGAZ CESS'], p: ['Arizona, USA', '미국 애리조나'], y: '2025 – 26', cc: 'us', lat: 33.25, lon: -111.63, img: 37 },
   { n: ['Kokomo SDI utility hook-up', 'Kokomo SDI 유틸리티 Hook-up'], p: ['Kokomo, Indiana', '미국 인디애나 코코모'], y: '2024 – 25', cc: 'us', lat: 40.49, lon: -86.13, img: 38 },
   { n: ['Michigan LGESMI2 CESS', 'Michigan LGESMI2 CESS'], p: ['Holland, Michigan', '미국 미시간 홀랜드'], y: '2022 – 24', cc: 'us', lat: 42.76, lon: -86.07, img: 39 },
   { n: ['Ohio Ultium Cells CESS', 'Ohio Ultium Cells CESS'], p: ['Lordstown, Ohio', '미국 오하이오 로즈타운'], y: '2021 – 22', cc: 'us', lat: 41.24, lon: -81.06, img: 40 },
@@ -307,13 +308,13 @@ export const ERAS = [
   { co: 'EBA Tetra Tech', from: 2018.08, to: 2019.0 },
   { co: 'IAAN', from: 2019.17, to: 2020.7 },
   { co: 'EKG', from: 2020.7, to: 2021.6 },
-  { co: 'AIKOREA', from: 2021.67, to: 2026.8 },
+  { co: 'AIKOREA', from: 2021.67, to: 9999 },
 ];
 
 export const MATRIX = [
   ['Revit', 'Advanced', '고급'], ['CATIA V5', 'Advanced', '고급'], ['AutoCAD', 'Advanced', '고급'],
   ['Plant 3D', 'Intermediate', '중급'], ['Navisworks', 'Intermediate', '중급'], ['S5D', 'Intermediate', '중급'],
-  ['SolidWorks', 'Intermediate', '중급'], ['Business English', 'Intermediate', '중급'],
+  ['SolidWorks', 'Intermediate', '중급'], ['Business English', 'Working level, TOEIC 810', '실무 가능, TOEIC 810'],
 ];
 export const DOMAINS = [
   ['CESS electrolyte supply', 'CESS 전해액 공급'], ['Utility hook-up', '유틸리티 Hook-up'], ['P&ID / PFD / PMS', 'P&ID / PFD / PMS'],
@@ -428,50 +429,25 @@ export function renderCompare() {
   }).join('');
 }
 
-/* ---------- capability hexagon (dashboard) ---------- */
-// Self-assessed scores (0-100): engineering is the anchor at 92, the other axes were scaled by 0.9. Edit here.
-export const RADAR = [
-  { k: ['Project management', '프로젝트 관리'], v: 88, ev: ['Site PM on four US projects up to USD 93M (KRW 130 bn); owns the master schedule and the three-contractor interface.', '최대 1,300억 원 규모 미국 프로젝트 4건 현장 PM, 마스터 스케줄과 3사 인터페이스 총괄'] },
-  { k: ['Engineering', '엔지니어링'], v: 92, ev: ['CESS process design (PFD, P&ID, PMS), 3D piping in Revit and Plant 3D, valve and bogie design in CATIA.', 'CESS 공정설계(PFD·P&ID·PMS), Revit·Plant 3D 배관 설계, CATIA 밸브·대차 설계'] },
-  { k: ['Cost control', '손익 관리'], v: 79, ev: ['10% under budget at Kokomo and 15% under at Michigan; earlier, product weight and cost estimates for valves.', '코코모 예산 대비 10%, 미시간 15% 절감, 밸브 제품 중량·원가 산출'] },
-  { k: ['Global communication', '글로벌 커뮤니케이션'], v: 77, ev: ['Daily meetings, TBM and GC interpretation on US sites; work in Canada, Poland, Hungary, China, Chile and Saudi Arabia.', '미국 현장 Daily 미팅·TBM·GC 통역, 캐나다·폴란드·헝가리·중국·칠레·사우디 근무'] },
-  { k: ['Problem solving', '문제 해결'], v: 84, ev: ['Clashes settled in the model before spools are cut; Ohio designed in 5 months and built in 5.5 as acting site manager.', '스풀 제작 전 모델에서 간섭 해결, 오하이오 현장소장 대행으로 설계 5개월·시공 5.5개월 준공'] },
-  { k: ['Construction management', '시공 관리'], v: 82, ev: ['Kokomo electrode, formation and environmental lines 1–4 completed; supports, insulation, QA/QC and pressure tests.', '코코모 전극·화성·환경설비 1~4라인 완공, 서포트·보온·QA/QC·압력 테스트 관리'] },
+/* ---------- proof by field (dashboard) ---------- */
+// One recorded result per field, in place of self-assessed scores.
+const PROOF = [
+  [['Project management', '프로젝트 관리'], ['Site PM, USD 93M hook-up', '1,300억 원 Hook-up 현장 PM']],
+  [['Engineering', '엔지니어링'], ['CESS design: PFD, P&ID, 3D', 'CESS 설계: PFD, P&ID, 3D']],
+  [['Cost control', '원가 관리'], ['10% and 15% under budget', '예산 대비 10%, 15% 절감']],
+  [['Schedule', '공기 관리'], ['3 projects, 1 to 2 months early', '3건, 1~2개월 단축']],
+  [['Communication', '커뮤니케이션'], ['Chaired 3-party meetings in English', '3사 간섭 미팅 영어 주관']],
+  [['Business development', '사업개발'], ['2 distributor agreements', '국내 총판 계약 2건']],
 ];
-
-export function renderRadar() {
-  const cx = 180, cy = 150, R = 100, n = RADAR.length;
-  const pt = (i, r) => { const a = -Math.PI / 2 + (i / n) * Math.PI * 2; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; };
-  const ring = (f) => RADAR.map((_, i) => pt(i, R * f).map((v) => v.toFixed(1)).join(',')).join(' ');
-  const rings = [0.25, 0.5, 0.75, 1].map((f) => `<polygon class="rd-ring" points="${ring(f)}"/>`).join('');
-  const spokes = RADAR.map((_, i) => { const [x, y] = pt(i, R); return `<line class="rd-spoke" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; }).join('');
-  const poly = RADAR.map((d, i) => pt(i, R * d.v / 100).map((v) => v.toFixed(1)).join(',')).join(' ');
-  const dots = RADAR.map((d, i) => { const [x, y] = pt(i, R * d.v / 100); return `<circle class="rd-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>`; }).join('');
-  // One label per language, because the line breaks differ. Side labels stack the name and the score so nothing runs past the chart;
-  // the top and bottom labels stay on one line.
-  const LH = 22;
-  const wrap = (s, max) => s.split(' ').reduce((a, w) => { const l = a[a.length - 1]; if (l && (l + ' ' + w).length <= max) a[a.length - 1] = l + ' ' + w; else a.push(w); return a; }, []);
-  const label = (d, i, k) => {
-    const [x, y] = pt(i, R + 16), side = Math.abs(x - cx) > 5, cls = k ? 'rd-ko' : 'rd-en';
-    if (!side) return `<text class="${cls}" x="${x.toFixed(1)}" y="${(y + (y < cy ? -6 : 18)).toFixed(1)}" text-anchor="middle"><tspan class="rd-k">${d.k[k]}</tspan><tspan class="rd-v" dx="7">${d.v}</tspan></text>`;
-    const ls = wrap(d.k[k], k ? 7 : 12), y0 = y - (ls.length * LH) / 2 + 6, X = x.toFixed(1);
-    return `<text class="${cls}" text-anchor="${x > cx ? 'start' : 'end'}">` + ls.map((l, j) => `<tspan class="rd-k" x="${X}" y="${(y0 + j * LH).toFixed(1)}">${l}</tspan>`).join('')
-      + `<tspan class="rd-v" x="${X}" y="${(y0 + ls.length * LH + 3).toFixed(1)}">${d.v}</tspan></text>`;
-  };
-  const axes = RADAR.map((d, i) => `<g class="rd-ax" tabindex="0" data-i="${i}" data-ev-en="${d.ev[0].replace(/"/g, '&quot;')}" data-ev-ko="${d.ev[1].replace(/"/g, '&quot;')}">${label(d, i, 0)}${label(d, i, 1)}</g>`).join('');
-  const sum = (k) => `${k ? '역량 지표' : 'Capability hexagon'}: ${RADAR.map((d) => `${d.k[k]} ${d.v}`).join(', ')}`;
-  return `<svg class="radar" viewBox="-46 -4 452 308" role="img" aria-label="${sum(0)}" data-aria-en="${sum(0)}" data-aria-ko="${sum(1)}">
-          ${rings}${spokes}<polygon class="rd-poly" points="${poly}"/>${dots}${axes}
-        </svg>`;
-}
+export const renderProof = () => PROOF.map(([k, v]) => `<li>${t(k[0], k[1])}${t(v[0], v[1], 'b')}</li>`).join('');
 
 /* ---------- career metrics (skills section dashboard) ---------- */
 // All figures from resume R0. Values in KRW 100 million (억 원).
 // English shows USD converted at KRW 1,400 per USD (approximate, one flat rate for all years): the usd fields and every 'USD ..M' string change together.
 export const KPIS = [
-  { v: '13', u: ['yrs 3 mo', '년 3개월'], k: ['Plant career', '플랜트 경력'] },
+  { v: '13', u: ['years', '년'], k: ['Plant career', '플랜트 경력'] },
   { v: '8', u: ['countries', '개국'], k: ['Countries worked in', '수행 국가'] },
-  { v: '13', u: ['projects', '건'], k: ['Projects delivered', '수행 프로젝트'] },
+  { v: '13', u: ['projects', '건'], k: ['Projects worked on', '수행 프로젝트'] },
   { v: ['159', '2,220'], u: ['M USD', '억 원'], k: ['Contract value of my projects', '참여 프로젝트 규모 합계'] },
 ];
 export const SCALE = [
@@ -565,7 +541,7 @@ export function renderMetrics() {
         <h3>${t('Project scale I worked on', '참여 프로젝트 규모')}</h3>
         <p class="mt-sub">${t('Contract value by start year, USD million (approx.)', '연도별 수행 프로젝트, 계약 규모 단위 억 원')}</p>
         ${scaleChart()}
-        <p class="mt-foot">${t('The Wrocław bid (hollow point) was not awarded and is left out of the total. USD converted from KRW at 1,400 per USD (approx.).', '브로츠와프는 미수주 입찰(빈 점)이라 합계에서 제외했습니다.')}</p>
+        <p class="mt-foot">${t('The Wrocław bid (hollow point) was not awarded and is left out of the total and of the 13 projects. USD converted from KRW at 1,400 per USD (approx.).', '브로츠와프는 미수주 입찰(빈 점)이라 금액 합계와 프로젝트 13건에서 제외했습니다.')}</p>
       </article>
       <article class="mt-card" data-reveal>
         <h3>${t('Time on overseas sites', '해외 현장 근무 기간')}</h3>
@@ -621,7 +597,7 @@ export const ABOUT_PHOTOS = [
   { f: 'p17', c: ['Family trip, USA', '미국, 가족 여행'], s: ['First pool day with my daughter', '딸과 함께한 수영장'], y: '', cc: 'us' },
   { f: 'p18', c: ['Chicago in winter, USA', '미국 시카고, 겨울'], s: ['Shoulder ride with my daughter', '딸을 목마 태우고'], y: '', cc: 'us' },
   { f: 'p19', c: ['Meeting Santa, USA', '미국, 산타와 첫 만남'], s: ['Not everyone was a fan', '딸이 산타를 무서워했던 날'], y: '', cc: 'us' },
-  { f: 'p07', c: ['Grand Canyon West, USA', '미국 그랜드캐니언 웨스트'], s: ['Weekend trip during the Arizona LGAZ CESS project', 'Arizona LGAZ CESS 프로젝트 기간 중 주말 여행'], y: '2025 –', cc: 'us' },
+  { f: 'p07', c: ['Grand Canyon West, USA', '미국 그랜드캐니언 웨스트'], s: ['Weekend trip during the Arizona LGAZ CESS project', 'Arizona LGAZ CESS 프로젝트 기간 중 주말 여행'], y: '2025 – 26', cc: 'us' },
   { f: 'p06', c: ['Hungary', '헝가리'], s: ['Business trip for the CATL Debrecen project meetings', 'CATL 데브레첸 프로젝트 업무 미팅 출장'], y: '2026', cc: 'hu' },
   { f: 'p25', c: ['Budapest, Hungary', '헝가리 부다페스트'], s: ['Evening walk on the business trip', '출장 중 저녁 산책'], y: '2026', cc: 'hu' },
   { f: 'p23', c: ['Red rock country, USA', '미국, 붉은 바위 산'], s: ['', ''], y: '2026', cc: 'us' },
@@ -648,6 +624,7 @@ export function renderAbout() {
           <ul class="ab-tags">${tags}</ul>
         </div>
       </div>
+      <button type="button" class="btn ghost ab-more" id="ab-more" aria-expanded="false" aria-controls="ab-stage ab-grid" data-more-en="See all ${ABOUT_PHOTOS.length} photos" data-more-ko="사진 ${ABOUT_PHOTOS.length}장 모두 보기" data-less-en="Show fewer" data-less-ko="접기">사진 ${ABOUT_PHOTOS.length}장 모두 보기</button>
       <div class="ab-stage" id="ab-stage" hidden>
         <div class="ab-sticky">
           <canvas id="ab-gl" aria-hidden="true"></canvas>
@@ -660,6 +637,6 @@ export function renderAbout() {
           <p class="ab-hint">${t('Scroll or drag · click a photo to open', '스크롤하거나 끌어서 넘겨 보세요 · 사진을 누르면 크게 봅니다', 'span')}</p>
         </div>
       </div>
-      <div class="ab-grid" id="ab-grid">${photos}
+      <div class="ab-grid ab-few" id="ab-grid">${photos}
       </div>`;
 }

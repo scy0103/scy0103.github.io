@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { onLang } from './i18n.js';
+import { lang, onLang } from './i18n.js';
 
 // About me as a bending film strip: the photos sit side by side on a gently curved WebGL strip.
 // Scrolling the pinned section (or dragging) slides the strip; the faster it moves, the more each
@@ -34,15 +34,35 @@ void main() {
   gl_FragColor = vec4(c, a);
 }`;
 
+// The section starts folded: a few photos and a button. The strip (and its full-size files) is built on the first opening.
 export function initAbout3d() {
+  const btn = document.getElementById('ab-more'), grid = document.getElementById('ab-grid'), sec = document.getElementById('about'), stage = document.getElementById('ab-stage');
+  if (!btn || !grid) return;
+  let open = false, strip = null;
+  const end = btn.cloneNode(); end.id = 'ab-less'; end.hidden = true; grid.after(end); // second fold button below the photos
+  const label = () => { end.textContent = btn.textContent = btn.getAttribute(`data-${open ? 'less' : 'more'}-${lang}`); };
+  onLang(label);
+  end.addEventListener('click', () => { btn.click(); btn.scrollIntoView({ block: 'center', behavior: 'instant' }); btn.focus({ preventScroll: true }); });
+  btn.addEventListener('click', () => {
+    open = !open;
+    if (open && strip === null) strip = buildStrip();
+    grid.classList.toggle('ab-few', !open);
+    if (strip) { stage.hidden = !open; sec.classList.toggle('ab-3d', open); }
+    end.hidden = !open;
+    btn.setAttribute('aria-expanded', open); end.setAttribute('aria-expanded', open);
+    label();
+  });
+}
+
+function buildStrip() {
   const sec = document.getElementById('about'), stage = document.getElementById('ab-stage');
   const canvas = document.getElementById('ab-gl'), grid = document.getElementById('ab-grid');
   const labels = document.getElementById('ab-labels');
-  if (!sec || !stage || !canvas || !grid) return;
+  if (!sec || !stage || !canvas || !grid) return false;
   const figs = [...grid.querySelectorAll('.ab-ph')];
   const n = figs.length;
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return; }
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return false; }
   stage.hidden = false;
   sec.classList.add('ab-3d');
   stage.style.setProperty('--n', n);
@@ -181,4 +201,5 @@ export function initAbout3d() {
     renderer.render(scene, camera);
   };
   requestAnimationFrame(loop);
+  return true;
 }

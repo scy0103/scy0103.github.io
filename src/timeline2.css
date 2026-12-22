@@ -55,10 +55,10 @@
   .t2-dot{grid-column:1;grid-row:1;margin-top:6px}
   .t2-co{grid-column:2}
   .t2-pj{grid-template-columns:1fr}
-  .t2-when{display:flex;align-items:center;justify-content:space-between}
-  .t2-flag{display:flex;align-items:center;gap:8px}
+  .t2-when{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .t2-flag{display:flex;align-items:center;gap:8px;white-space:nowrap}
   .t2-flag img{width:32px;height:24px}
-  .t2-flags{gap:4px}
+  .t2-flags{gap:4px;flex:none}
   .t2-photos .t2-ph{width:50%}
   .t2-seg{font-size:0;padding:0}
   .t2-seg.t2-cur{font-size:12px;padding:0 6px}

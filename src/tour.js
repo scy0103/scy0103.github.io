@@ -1,20 +1,22 @@
 import { lang, onLang } from './i18n.js';
 
-// 60-second guided tour: the page scrolls itself through six stops with one caption each.
+// 60-second guided tour: the page scrolls itself through seven stops with one caption each.
 // Any wheel, touch or key press from the visitor hands control back.
 const STOPS = [
-  { id: 'summary', dwell: 7000,
+  { id: 'summary', dwell: 6000,
     c: ['Three US battery projects, all finished ahead of plan. Two came in 10 to 15% under budget.', '미국 배터리 프로젝트 3건 모두 계획보다 일찍 준공했고, 2건은 예산 대비 10~15% 절감했습니다.'] },
-  { id: 's1', center: true, dwell: 7000,
-    c: ['I modeled this CESS supply system in Revit: 3,850 m of pipe, 441 valves.', '제가 Revit으로 모델링한 CESS 공급 시스템입니다. 배관 3,850 m, 밸브 441개.'] },
-  { id: 's4', center: true, dwell: 7000,
-    c: ['Clashes are settled in the model first. On site I chair the three-contractor clash meetings.', '간섭은 모델에서 먼저 정리하고, 현장에서는 시공 3사 간섭 미팅을 직접 주관합니다.'] },
-  { id: 'lab-stage', center: true, dwell: 14000, lab: true,
-    c: ['Model and schedule in one head: the plant goes up in installation order, ahead of plan.', '모델과 공정을 함께 봅니다. 설치 순서대로 올라가고, 계획보다 일찍 끝납니다.'] },
-  { id: 'skills', dwell: 7000,
+  { id: 'dc', dwell: 6000,
+    c: ['Since February 2026: data center cooling sales, with Supermicro and Envicool distributor agreements.', '2026년 2월부터 데이터센터 냉각 영업을 이끌며 Supermicro, Envicool 국내 총판 계약을 주도했습니다.'] },
+  { id: 'skills', dwell: 6000,
     c: ['13 years, 8 countries, 13 projects.', '13년, 8개국, 프로젝트 13건.'] },
+  { id: 's1', center: true, dwell: 6000,
+    c: ['I modeled this CESS supply system in Revit: 3,850 m of pipe, 441 valves.', '제가 Revit으로 모델링한 CESS 공급 시스템입니다. 배관 3,850 m, 밸브 441개.'] },
+  { id: 's4', center: true, dwell: 6000,
+    c: ['Clashes are settled in the model first. On site I chaired the three-contractor clash meetings.', '간섭은 모델에서 먼저 정리하고, 현장에서는 시공 3사 간섭 미팅을 직접 주관했습니다.'] },
+  { id: 'lab-stage', center: true, dwell: 13000, lab: true,
+    c: ['Model and schedule in one head: the plant goes up in installation order, ahead of plan.', '모델과 공정을 함께 봅니다. 설치 순서대로 올라가고, 계획보다 일찍 끝납니다.'] },
   { id: 'contact', dwell: 0, end: true,
-    c: ['Open to EPC PM, CM and project engineer roles. US employment requires visa sponsorship.', 'EPC PM, CM, 프로젝트 엔지니어 포지션 제안을 기다립니다. 미국 취업은 VISA 스폰서가 필요합니다.'] },
+    c: ['Open to EPC PM, CM and project engineer roles. Currently holds a US E-2 visa; a visa change is required when changing employers.', 'EPC PM, 현장 PM, 데이터센터 냉각 기술영업 포지션 제안을 기다립니다. 현재 미국 E2 비자가 있으며, 이직 시 비자 변경이 필요합니다.'] },
 ];
 
 export function initTour(lab) {

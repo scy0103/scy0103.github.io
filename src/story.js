@@ -101,6 +101,7 @@ export function initStory() {
 
     const t = clock.getElapsedTime();
     sNow = SNAP ? target : sNow + (target - sNow) * (reduced ? 1 : 0.075);
+    document.body.classList.toggle('panel-right', Math.round(target) % 2 === 1); // legend keeps to the side without a text panel
     const s = sNow, i0 = Math.min(N - 2, Math.floor(s)), f = sm(0, 1, s - i0);
     camP.lerpVectors(K[i0].p, K[i0 + 1].p, f); camT.lerpVectors(K[i0].t, K[i0 + 1].t, f);
     if (!reduced && !SNAP) { camP.x += Math.sin(t * 0.16) * 1.0; camP.y += Math.sin(t * 0.21) * 0.4; }

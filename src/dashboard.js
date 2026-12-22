@@ -5,7 +5,10 @@ import { lang, onLang } from './i18n.js';
 import { initIndustry } from './industry.js';
 
 const $ = (id) => document.getElementById(id);
-const START = new Date('2013-03-01T00:00:00+09:00');
+// employed time: closed employment periods plus the current one, so study and job gaps are not counted
+const kst = (d) => new Date(d + 'T00:00:00+09:00').getTime();
+const PAST = [['2013-03-01', '2017-06-01'], ['2018-02-01', '2019-02-01'], ['2019-03-01', '2021-09-01']].reduce((a, [f, t]) => a + kst(t) - kst(f), 0);
+const START = kst('2021-09-01') - PAST;
 const yearFrac = (d) => d.getFullYear() + (d.getMonth() + d.getDate() / 31) / 12;
 
 // Slot-machine digits: each digit is a reel of 0-9 that spins from 0 and lands on its value,
@@ -23,7 +26,7 @@ function slotReels(el, value) {
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { setTimeout(go, 250); o.disconnect(); } }, { threshold: 0.6 }).observe(el);
 }
 
-// "Time in the field": live years since March 2013, and a gauge with one arc segment per employer.
+// "Time in the field": live employed years since March 2013, and a gauge with one arc segment per employer.
 function initYears() {
   const el = $('yrs'), now = new Date();
   const years = (now - START) / (365.2425 * 864e5);
@@ -115,28 +118,7 @@ function initTurntable(A) {
   requestAnimationFrame(loop);
 }
 
-// Capability hexagon: pointing at (or focusing) an axis shows the resume evidence under the chart
-function initRadar() {
-  const ev = $('rd-ev'); if (!ev) return;
-  const axes = [...document.querySelectorAll('.rd-ax')];
-  let cur = -1;
-  const show = (i) => {
-    cur = i;
-    axes.forEach((a, j) => a.classList.toggle('on', j === i));
-    ev.classList.toggle('on', i >= 0);
-    ev.textContent = i >= 0 ? axes[i].getAttribute('data-ev-' + lang) : ev.getAttribute((window.matchMedia('(hover: none)').matches ? 'data-touch-' : 'data-') + lang);
-  };
-  axes.forEach((a, i) => {
-    a.addEventListener('pointerenter', () => show(i));
-    a.addEventListener('focus', () => show(i));
-    a.addEventListener('click', () => show(i));
-  });
-  document.querySelector('.radar').addEventListener('pointerleave', () => show(-1));
-  onLang(() => show(cur));
-}
-
 export function initDashboard(A) {
-  initRadar();
   initYears();
   initIndustry();
   initTurntable(A);

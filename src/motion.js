@@ -18,7 +18,7 @@ export function initMotion() {
   const secs = [...document.querySelectorAll('[data-sec]')].filter((s) => s.matches('section, .story'));
   const links = [...document.querySelectorAll('.nav a[data-sec]')];
   const xy = document.getElementById('hud-xy');
-  let mx = 0, my = 0, secName = 'DASHBOARD', lastSec = '';
+  let mx = 0, my = 0, secName = 'SUMMARY', lastSec = '';
   const onScroll = () => {
     const vh = window.innerHeight;
     rows.forEach((row) => {

@@ -1,11 +1,13 @@
 // Career as a timeline: overview bar on top, vertical rail of companies, one card per project.
 import { EXPERIENCE, DATACENTER, GALLERY, t } from './content.js';
 
-const Y0 = 2013, Y1 = 2027;
+// "Present" ends at the build date, so the bars and years are right as of each deploy
+const D = new Date(), NOW = D.getFullYear() + (D.getMonth() + D.getDate() / 31) / 12;
+const Y0 = 2013, Y1 = D.getFullYear() + 1;
 const ym = (s) => { const m = s.match(/(\d{4})(?:\.(\d{2}))?/); return +m[1] + ((+m[2] || 1) - 1) / 12; };
 const span = (p) => {
   const [a, b] = p.split('–').map((x) => x.trim());
-  return [ym(a), /Present/.test(b) ? 2026.8 : ym(b) + 1 / 12];
+  return [ym(a), /Present/.test(b) ? NOW : ym(b) + 1 / 12];
 };
 const pct = (y) => ((y - Y0) / (Y1 - Y0)) * 100;
 const nowLabel = (p) => t(p.replace('Present', 'Now'), p.replace('Present', '현재'));
@@ -27,7 +29,7 @@ const thumb = (n) => {
 export function renderTimeline2() {
   // overview bar
   const ticks = [];
-  for (let y = Y0; y <= 2026; y++) ticks.push(`<span style="left:${pct(y)}%">${y % 2 ? '' : y}</span>`);
+  for (let y = Y0; y < Y1; y++) ticks.push(`<span style="left:${pct(y)}%">${y % 2 ? '' : y}</span>`);
   const segs = EXPERIENCE.map((e, i) => {
     const [a, b] = span(e.period);
     return `<a class="t2-seg${i === 0 ? ' t2-cur' : ''}" href="#t2-${i}" style="left:${pct(a)}%;width:${pct(b) - pct(a)}%">${t(e.co[0], e.co[1])}</a>`;
@@ -54,8 +56,8 @@ export function renderTimeline2() {
         <li class="t2-pj t2-side">
           <div class="t2-when">${nowLabel(DATACENTER.period)}${flag(DATACENTER.cc)}</div>
           <div class="t2-body">
-            <h4>${t('Data center cooling, technical sales lead (in parallel)', '데이터센터 냉각 기술영업 팀장 (병행)')}</h4>
-            <ul class="t2-pts">${DATACENTER.points.slice(0, 3).map((x) => t(x[0], x[1], 'li')).join('')}</ul>
+            <h4>${t('Data center cooling, technical sales lead', '데이터센터 냉각 기술영업 팀장')}</h4>
+            <ul class="t2-pts">${DATACENTER.points.slice(0, 4).map((x) => t(x[0], x[1], 'li')).join('')}</ul>
             <a class="t2-more" href="#dc" data-en="Distributor deals, trade show and talk →" data-ko="총판 계약, 전시회, 발표 성과 보기 →">Distributor deals, trade show and talk →</a>
           </div>
           ${DATACENTER.photos ? `<div class="t2-photos">${DATACENTER.photos.map(thumb).join('')}</div>` : '<div></div>'}
